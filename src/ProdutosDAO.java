@@ -32,6 +32,19 @@ public class ProdutosDAO {
         }
     }
 
+    public boolean venderProduto(int id) {
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ?";
+
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement prep = conn.prepareStatement(sql)) {
+            prep.setInt(1, id);
+            return prep.executeUpdate() > 0;
+        } catch (SQLException erro) {
+            System.err.println("Erro ao vender produto: " + erro.getMessage());
+            return false;
+        }
+    }
+
     public ArrayList<ProdutosDTO> listarProdutos() {
         ArrayList<ProdutosDTO> listagem = new ArrayList<>();
         String sql = "SELECT id, nome, valor, status FROM produtos ORDER BY id";
